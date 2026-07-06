@@ -6,25 +6,18 @@
 <title>DRE - Professor Moreira</title>
 
 <style>
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+*{box-sizing:border-box;margin:0;padding:0}
 
 body{
   font-family:Arial, sans-serif;
   background:#061b33;
   color:#fff;
   min-height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
   padding:14px;
 }
 
-/* TELA INICIAL TRAVADA */
-.bloqueio{
+/* BLOQUEIO */
+#bloqueio{
   position:fixed;
   inset:0;
   background:#061b33;
@@ -32,18 +25,18 @@ body{
   display:flex;
   justify-content:center;
   align-items:center;
-  padding:18px;
+  padding:16px;
 }
 
 .card-bloqueio{
   width:100%;
-  max-width:420px;
+  max-width:430px;
   background:#0b2f55;
-  border-radius:24px;
-  padding:24px 20px;
-  text-align:center;
-  box-shadow:0 0 25px rgba(0,0,0,.5);
   border:3px solid #f6c343;
+  border-radius:24px;
+  padding:24px 18px;
+  text-align:center;
+  box-shadow:0 0 25px rgba(0,0,0,.55);
 }
 
 .card-bloqueio h1{
@@ -53,37 +46,38 @@ body{
 }
 
 .card-bloqueio h2{
-  color:white;
+  color:#fff;
   font-size:19px;
-  margin-bottom:8px;
+  margin-bottom:10px;
 }
 
 .card-bloqueio h3{
   background:#f6c343;
   color:#061b33;
-  padding:10px;
-  border-radius:14px;
-  font-size:22px;
-  margin-bottom:18px;
+  border-radius:15px;
+  padding:12px;
+  font-size:24px;
+  margin-bottom:16px;
 }
 
 .frase{
-  background:white;
+  background:#fff;
   color:#061b33;
   padding:14px;
   border-radius:16px;
-  margin-bottom:14px;
+  margin-bottom:12px;
 }
 
 .frase strong{
-  font-size:20px;
   display:block;
-  margin-bottom:6px;
+  font-size:21px;
+  margin-bottom:5px;
 }
 
 .frase p{
   font-size:16px;
   line-height:1.4;
+  margin:0;
 }
 
 .citacao{
@@ -93,20 +87,20 @@ body{
   border-radius:16px;
   font-size:20px;
   font-weight:bold;
-  margin:16px 0;
-  line-height:1.4;
+  margin:14px 0;
+  line-height:1.35;
 }
 
-.card-bloqueio input{
+.campo{
   width:100%;
   padding:15px;
-  margin-bottom:12px;
-  border-radius:14px;
   border:none;
+  border-radius:14px;
+  margin-bottom:12px;
   font-size:17px;
 }
 
-.card-bloqueio button{
+.btn-entrar{
   width:100%;
   padding:16px;
   border:none;
@@ -119,20 +113,26 @@ body{
 }
 
 .meta{
-  margin-top:16px;
+  margin-top:15px;
   background:#eaffea;
   color:#064b16;
   padding:14px;
   border-radius:16px;
-  font-weight:bold;
   font-size:15px;
+  font-weight:bold;
   line-height:1.4;
 }
 
-/* APP PRINCIPAL */
+/* AULA */
+#conteudo{
+  display:none;
+  width:100%;
+}
+
 .app{
   width:100%;
   max-width:430px;
+  margin:0 auto;
   background:#0b2f55;
   border-radius:22px;
   box-shadow:0 0 25px rgba(0,0,0,.4);
@@ -157,6 +157,14 @@ header p{
   color:#fff;
 }
 
+.contador{
+  text-align:center;
+  padding:10px;
+  background:#08213d;
+  font-weight:bold;
+  color:#f6c343;
+}
+
 .tela{
   display:none;
   padding:24px 20px;
@@ -177,14 +185,14 @@ header p{
   margin-bottom:18px;
 }
 
-h2{
+.tela h2{
   font-size:24px;
   color:#fff;
   margin-bottom:18px;
   line-height:1.2;
 }
 
-p{
+.tela p{
   font-size:18px;
   line-height:1.55;
   margin-bottom:14px;
@@ -197,6 +205,8 @@ p{
   border-radius:16px;
   font-weight:bold;
   margin-top:18px;
+  font-size:18px;
+  line-height:1.4;
 }
 
 .formula{
@@ -208,7 +218,7 @@ p{
   font-weight:bold;
   text-align:center;
   margin-top:18px;
-  line-height:1.4;
+  line-height:1.45;
 }
 
 .nav{
@@ -218,7 +228,7 @@ p{
   background:#031326;
 }
 
-button{
+.btn-nav{
   flex:1;
   border:none;
   padding:14px 8px;
@@ -228,34 +238,15 @@ button{
   cursor:pointer;
 }
 
-.prev{
-  background:#d9e6f2;
-  color:#061b33;
-}
-
-.next{
-  background:#f6c343;
-  color:#061b33;
-}
-
-.restart{
-  background:#ff5757;
-  color:white;
-}
-
-.contador{
-  text-align:center;
-  padding:10px;
-  background:#08213d;
-  font-weight:bold;
-  color:#f6c343;
-}
+.prev{background:#d9e6f2;color:#061b33}
+.next{background:#f6c343;color:#061b33}
+.restart{background:#ff5757;color:#fff}
 </style>
 </head>
 
 <body>
 
-<div id="bloqueio" class="bloqueio">
+<div id="bloqueio">
   <div class="card-bloqueio">
     <h1>CURSO DE CONTABILIDADE</h1>
     <h2>PROFESSOR MOREIRA</h2>
@@ -275,10 +266,10 @@ button{
       “A persistência é o caminho do êxito.”
     </div>
 
-    <input type="text" id="nomeAluno" placeholder="Digite seu nome">
-    <input type="tel" id="whatsappAluno" placeholder="Digite seu WhatsApp">
+    <input class="campo" type="text" id="nomeAluno" placeholder="Digite seu nome">
+    <input class="campo" type="tel" id="whatsappAluno" placeholder="Digite seu WhatsApp">
 
-    <button onclick="liberarAula()">ENTRAR NA AULA</button>
+    <button class="btn-entrar" onclick="liberarAula()">ENTRAR NA AULA</button>
 
     <div class="meta">
       ✅ Meta de hoje:<br>
@@ -287,78 +278,272 @@ button{
   </div>
 </div>
 
-<div class="app">
-<header>
-  <h1>CURSO DE CONTABILIDADE</h1>
-  <p>Professor Moreira | DRE</p>
-</header>
+<div id="conteudo">
+  <div class="app">
 
-<div class="contador" id="contador"></div>
+    <header>
+      <h1>CURSO DE CONTABILIDADE</h1>
+      <p>Professor Moreira | DRE</p>
+    </header>
 
-<section class="tela ativa">
-  <span class="badge">Tela 1</span>
-  <h2>Introdução à DRE</h2>
-  <p>A Demonstração do Resultado do Exercício, conhecida como DRE, é um relatório contábil que apresenta o desempenho financeiro da empresa em determinado período.</p>
-  <p>Ela mostra receitas, custos, despesas e o resultado final.</p>
-  <div class="destaque">A DRE responde: a empresa teve lucro ou prejuízo?</div>
-</section>
+    <div class="contador" id="contador"></div>
 
-<section class="tela">
-  <span class="badge">Tela 2</span>
-  <h2>Importância da DRE</h2>
-  <p>A DRE é fundamental para analisar a rentabilidade da empresa.</p>
-  <p>Ela ajuda gestores, investidores e analistas a entenderem se a empresa está gerando bons resultados.</p>
-  <div class="destaque">É uma ferramenta essencial para tomada de decisões.</div>
-</section>
+    <section class="tela ativa">
+      <span class="badge">Tela 1</span>
+      <h2>Introdução à DRE</h2>
+      <p>A Demonstração do Resultado do Exercício, conhecida como DRE, é um relatório contábil que apresenta o desempenho financeiro da empresa em determinado período.</p>
+      <p>Ela mostra receitas, custos, despesas e o resultado final.</p>
+      <div class="destaque">A DRE responde: a empresa teve lucro ou prejuízo?</div>
+    </section>
 
-<section class="tela">
-  <span class="badge">Tela 3</span>
-  <h2>Estrutura Básica da DRE</h2>
-  <p>A DRE segue uma sequência lógica: primeiro entram as receitas, depois são retirados custos, despesas e tributos.</p>
-  <div class="formula">
-    Receitas − Custos − Despesas − Tributos = Resultado Líquido
+    <section class="tela">
+      <span class="badge">Tela 2</span>
+      <h2>Importância da DRE</h2>
+      <p>A DRE é fundamental para analisar a rentabilidade da empresa.</p>
+      <p>Ela ajuda gestores, investidores e analistas a entenderem se a empresa está gerando bons resultados.</p>
+      <div class="destaque">É uma ferramenta essencial para tomada de decisões.</div>
+    </section>
+
+    <section class="tela">
+      <span class="badge">Tela 3</span>
+      <h2>Estrutura Básica da DRE</h2>
+      <p>A DRE segue uma sequência lógica: primeiro entram as receitas, depois são retirados custos, despesas e tributos.</p>
+      <div class="formula">Receitas − Custos − Despesas − Tributos = Resultado Líquido</div>
+    </section>
+
+    <section class="tela">
+      <span class="badge">Tela 4</span>
+      <h2>Receita Bruta</h2>
+      <p>A Receita Bruta representa o total das vendas de bens, mercadorias ou serviços antes de qualquer dedução.</p>
+      <p>É o valor total faturado pela empresa.</p>
+      <div class="destaque">Na estrutura tradicional, é o ponto inicial da DRE.</div>
+    </section>
+
+    <section class="tela">
+      <span class="badge">Tela 5</span>
+      <h2>Deduções da Receita Bruta</h2>
+      <p>São valores que reduzem a Receita Bruta.</p>
+      <p>Incluem impostos sobre vendas, devoluções, abatimentos e descontos incondicionais.</p>
+      <div class="formula">Receita Bruta − Deduções = Receita Líquida</div>
+    </section>
+
+    <section class="tela">
+      <span class="badge">Tela 6</span>
+      <h2>Receita Líquida</h2>
+      <p>A Receita Líquida é o valor que sobra depois das deduções da Receita Bruta.</p>
+      <p>Ela representa uma medida mais realista das vendas da empresa.</p>
+      <div class="destaque">É sobre ela que será comparado o custo das vendas.</div>
+    </section>
+
+    <section class="tela">
+      <span class="badge">Tela 7</span>
+      <h2>CMV, CPV ou CSP</h2>
+      <p>O custo das vendas representa o gasto diretamente ligado à mercadoria vendida, ao produto vendido ou ao serviço prestado.</p>
+      <p>Na DRE, ele é subtraído da Receita Líquida.</p>
+      <div class="destaque">CMV: mercadorias | CPV: produtos | CSP: serviços</div>
+    </section>
+
+    <section class="tela">
+      <span class="badge">Tela 8</span>
+      <h2>Lucro Bruto</h2>
+      <p>O Lucro Bruto mostra quanto a empresa ganhou antes das despesas operacionais, financeiras e tributos.</p>
+      <div class="formula">Receita Líquida − CMV/CPV/CSP = Lucro Bruto</div>
+    </section>
+
+    <section class="tela">
+      <span class="badge">Tela 9</span>
+      <h2>Despesas Operacionais</h2>
+      <p>São gastos necessários para manter a empresa funcionando, mas que não estão diretamente ligados à produção ou venda do produto.</p>
+      <p>Exemplos: despesas comerciais, administrativas e gerais.</p>
+    </section>
+
+    <section class="tela">
+      <span class="badge">Tela 10</span>
+      <h2>Despesas Comerciais</h2>
+      <p>São despesas relacionadas à venda e divulgação dos produtos ou serviços.</p>
+      <p>Exemplos: propaganda, comissão de vendedores, frete sobre vendas e marketing.</p>
+      <div class="destaque">São gastos para vender mais.</div>
+    </section>
+
+    <section class="tela">
+      <span class="badge">Tela 11</span>
+      <h2>Despesas Administrativas</h2>
+      <p>São despesas ligadas à estrutura administrativa da empresa.</p>
+      <p>Exemplos: salários administrativos, aluguel do escritório, energia, telefone e material de expediente.</p>
+      <div class="destaque">São gastos para manter a empresa funcionando.</div>
+    </section>
+
+    <section class="tela">
+      <span class="badge">Tela 12</span>
+      <h2>Resultado Operacional</h2>
+      <p>É o resultado obtido após subtrair as despesas operacionais do Lucro Bruto.</p>
+      <p>Ele mostra o desempenho das atividades principais da empresa.</p>
+      <div class="formula">Lucro Bruto − Despesas Operacionais = Resultado Operacional</div>
+    </section>
+
+    <section class="tela">
+      <span class="badge">Tela 13</span>
+      <h2>Outras Receitas e Despesas Operacionais</h2>
+      <p>São ganhos ou perdas ligados à operação da empresa, mas que não fazem parte diretamente da venda principal.</p>
+      <p>Podem aumentar ou reduzir o resultado operacional.</p>
+    </section>
+
+    <section class="tela">
+      <span class="badge">Tela 14</span>
+      <h2>Resultado Antes das Receitas e Despesas Financeiras</h2>
+      <p>Esse resultado mostra o desempenho da empresa antes dos efeitos financeiros.</p>
+      <p>Ou seja, antes de juros recebidos, juros pagos e outras receitas ou despesas financeiras.</p>
+      <div class="destaque">É uma etapa intermediária da DRE.</div>
+    </section>
+
+    <section class="tela">
+      <span class="badge">Tela 15</span>
+      <h2>Receitas Financeiras</h2>
+      <p>São ganhos decorrentes de aplicações financeiras, juros recebidos, descontos obtidos e variações cambiais positivas.</p>
+      <div class="destaque">Aumentam o resultado da empresa.</div>
+    </section>
+
+    <section class="tela">
+      <span class="badge">Tela 16</span>
+      <h2>Despesas Financeiras</h2>
+      <p>São gastos relacionados a financiamentos, empréstimos, juros pagos, descontos concedidos e variações cambiais negativas.</p>
+      <div class="destaque">Reduzem o resultado da empresa.</div>
+    </section>
+
+    <section class="tela">
+      <span class="badge">Tela 17</span>
+      <h2>Resultado Antes dos Tributos</h2>
+      <p>É o lucro ou prejuízo antes da incidência do Imposto de Renda e da Contribuição Social.</p>
+      <div class="formula">Resultado antes dos tributos = Resultado após receitas e despesas financeiras</div>
+    </section>
+
+    <section class="tela">
+      <span class="badge">Tela 18</span>
+      <h2>IR e CSLL</h2>
+      <p>O Imposto de Renda e a Contribuição Social sobre o Lucro Líquido incidem sobre o lucro da empresa.</p>
+      <p>Na DRE, esses tributos são subtraídos do resultado antes dos tributos.</p>
+    </section>
+
+    <section class="tela">
+      <span class="badge">Tela 19</span>
+      <h2>Resultado Líquido do Exercício</h2>
+      <p>É o resultado final da DRE.</p>
+      <p>Após todas as receitas, custos, despesas e tributos, a empresa chega ao lucro líquido ou prejuízo líquido.</p>
+      <div class="destaque">É a última linha da DRE.</div>
+    </section>
+
+    <section class="tela">
+      <span class="badge">Tela 20</span>
+      <h2>Sequência Matadora da DRE</h2>
+      <div class="formula">
+        Receita Bruta<br>
+        − Deduções<br>
+        = Receita Líquida<br><br>
+        − CMV/CPV/CSP<br>
+        = Lucro Bruto<br><br>
+        − Despesas Operacionais<br>
+        = Resultado Operacional<br><br>
+        ± Resultado Financeiro<br>
+        = Resultado antes dos Tributos<br><br>
+        − IR/CSLL<br>
+        = Lucro Líquido
+      </div>
+    </section>
+
+    <section class="tela">
+      <span class="badge">Tela 21</span>
+      <h2>Resumo Final</h2>
+      <p>A DRE mostra o desempenho econômico da empresa em determinado período.</p>
+      <p>Ela evidencia se a empresa teve lucro ou prejuízo.</p>
+      <div class="destaque">Para prova: memorize a ordem da DRE e saiba classificar receitas, custos e despesas.</div>
+    </section>
+
+    <div class="nav">
+      <button class="btn-nav prev" onclick="voltar()">Voltar</button>
+      <button class="btn-nav restart" onclick="reiniciar()">Reiniciar</button>
+      <button class="btn-nav next" onclick="avancar()">Avançar</button>
+    </div>
+
   </div>
-</section>
+</div>
 
-<section class="tela">
-  <span class="badge">Tela 4</span>
-  <h2>Receita Bruta</h2>
-  <p>A Receita Bruta representa o total das vendas de bens, mercadorias ou serviços antes de qualquer dedução.</p>
-  <p>É o valor total faturado pela empresa.</p>
-  <div class="destaque">Na estrutura tradicional, é o ponto inicial da DRE.</div>
-</section>
+<script>
+let telaAtual = 0;
+const telas = document.querySelectorAll(".tela");
+const contador = document.getElementById("contador");
 
-<section class="tela">
-  <span class="badge">Tela 5</span>
-  <h2>Deduções da Receita Bruta</h2>
-  <p>São valores que reduzem a Receita Bruta.</p>
-  <p>Incluem impostos sobre vendas, devoluções, abatimentos e descontos incondicionais.</p>
-  <div class="formula">
-    Receita Bruta − Deduções = Receita Líquida
-  </div>
-</section>
+function abrirConteudo(){
+  document.getElementById("bloqueio").style.display = "none";
+  document.getElementById("conteudo").style.display = "block";
+  mostrarTela();
+}
 
-<section class="tela">
-  <span class="badge">Tela 6</span>
-  <h2>Receita Líquida</h2>
-  <p>A Receita Líquida é o valor que sobra depois das deduções da Receita Bruta.</p>
-  <p>Ela representa uma medida mais realista das vendas da empresa.</p>
-  <div class="destaque">É sobre ela que será comparado o custo das vendas.</div>
-</section>
+function liberarAula(){
+  const nome = document.getElementById("nomeAluno").value.trim();
+  const whatsapp = document.getElementById("whatsappAluno").value.trim();
 
-<section class="tela">
-  <span class="badge">Tela 7</span>
-  <h2>CMV, CPV ou CSP</h2>
-  <p>O custo das vendas representa o gasto diretamente ligado à mercadoria vendida, ao produto vendido ou ao serviço prestado.</p>
-  <p>Na DRE, ele é subtraído da Receita Líquida.</p>
-  <div class="destaque">CMV: mercadorias | CPV: produtos | CSP: serviços</div>
-</section>
+  if(nome.length < 3){
+    alert("Digite seu nome completo para entrar na aula.");
+    return;
+  }
 
-<section class="tela">
-  <span class="badge">Tela 8</span>
-  <h2>Lucro Bruto</h2>
-  <p>O Lucro Bruto mostra quanto a empresa ganhou antes das despesas operacionais, financeiras e tributos.</p>
-  <div class="formula">
-    Receita Líquida − CMV/CPV/CSP = Lucro Bruto
-  </div>
-</section>
+  if(whatsapp.length < 8){
+    alert("Digite seu WhatsApp para entrar na aula.");
+    return;
+  }
+
+  localStorage.setItem("pm_dre_nome", nome);
+  localStorage.setItem("pm_dre_whatsapp", whatsapp);
+  localStorage.setItem("pm_dre_liberado", "sim");
+
+  abrirConteudo();
+}
+
+function mostrarTela(){
+  telas.forEach(function(tela){
+    tela.classList.remove("ativa");
+  });
+
+  if(telaAtual < 0){telaAtual = 0;}
+  if(telaAtual >= telas.length){telaAtual = telas.length - 1;}
+
+  telas[telaAtual].classList.add("ativa");
+  contador.innerText = "Tela " + (telaAtual + 1) + " de " + telas.length;
+  localStorage.setItem("pm_dre_tela", telaAtual);
+  window.scrollTo(0,0);
+}
+
+function avancar(){
+  if(telaAtual < telas.length - 1){
+    telaAtual++;
+    mostrarTela();
+  }
+}
+
+function voltar(){
+  if(telaAtual > 0){
+    telaAtual--;
+    mostrarTela();
+  }
+}
+
+function reiniciar(){
+  telaAtual = 0;
+  localStorage.removeItem("pm_dre_tela");
+  mostrarTela();
+}
+
+window.onload = function(){
+  const telaSalva = localStorage.getItem("pm_dre_tela");
+  if(telaSalva !== null){
+    telaAtual = parseInt(telaSalva);
+  }
+
+  if(localStorage.getItem("pm_dre_liberado") === "sim"){
+    abrirConteudo();
+  }
+};
+</script>
+
+</body>
+</html>

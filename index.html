@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRE - Professor Moreira</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial, sans-serif;
+  background:#061b33;
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:14px;
+}
+
+/* TELA INICIAL TRAVADA */
+.bloqueio{
+  position:fixed;
+  inset:0;
+  background:#061b33;
+  z-index:9999;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:18px;
+}
+
+.card-bloqueio{
+  width:100%;
+  max-width:420px;
+  background:#0b2f55;
+  border-radius:24px;
+  padding:24px 20px;
+  text-align:center;
+  box-shadow:0 0 25px rgba(0,0,0,.5);
+  border:3px solid #f6c343;
+}
+
+.card-bloqueio h1{
+  color:#f6c343;
+  font-size:22px;
+  margin-bottom:6px;
+}
+
+.card-bloqueio h2{
+  color:white;
+  font-size:19px;
+  margin-bottom:8px;
+}
+
+.card-bloqueio h3{
+  background:#f6c343;
+  color:#061b33;
+  padding:10px;
+  border-radius:14px;
+  font-size:22px;
+  margin-bottom:18px;
+}
+
+.frase{
+  background:white;
+  color:#061b33;
+  padding:14px;
+  border-radius:16px;
+  margin-bottom:14px;
+}
+
+.frase strong{
+  font-size:20px;
+  display:block;
+  margin-bottom:6px;
+}
+
+.frase p{
+  font-size:16px;
+  line-height:1.4;
+}
+
+.citacao{
+  background:#031326;
+  color:#f6c343;
+  padding:16px;
+  border-radius:16px;
+  font-size:20px;
+  font-weight:bold;
+  margin:16px 0;
+  line-height:1.4;
+}
+
+.card-bloqueio input{
+  width:100%;
+  padding:15px;
+  margin-bottom:12px;
+  border-radius:14px;
+  border:none;
+  font-size:17px;
+}
+
+.card-bloqueio button{
+  width:100%;
+  padding:16px;
+  border:none;
+  border-radius:16px;
+  background:#f6c343;
+  color:#061b33;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.meta{
+  margin-top:16px;
+  background:#eaffea;
+  color:#064b16;
+  padding:14px;
+  border-radius:16px;
+  font-weight:bold;
+  font-size:15px;
+  line-height:1.4;
+}
+
+/* APP PRINCIPAL */
+.app{
+  width:100%;
+  max-width:430px;
+  background:#0b2f55;
+  border-radius:22px;
+  box-shadow:0 0 25px rgba(0,0,0,.4);
+  overflow:hidden;
+}
+
+header{
+  background:#031326;
+  padding:18px;
+  text-align:center;
+  border-bottom:4px solid #f6c343;
+}
+
+header h1{
+  font-size:20px;
+  color:#f6c343;
+  margin-bottom:6px;
+}
+
+header p{
+  font-size:14px;
+  color:#fff;
+}
+
+.tela{
+  display:none;
+  padding:24px 20px;
+  min-height:520px;
+}
+
+.tela.ativa{
+  display:block;
+}
+
+.badge{
+  display:inline-block;
+  background:#f6c343;
+  color:#061b33;
+  padding:7px 12px;
+  border-radius:20px;
+  font-weight:bold;
+  margin-bottom:18px;
+}
+
+h2{
+  font-size:24px;
+  color:#fff;
+  margin-bottom:18px;
+  line-height:1.2;
+}
+
+p{
+  font-size:18px;
+  line-height:1.55;
+  margin-bottom:14px;
+}
+
+.destaque{
+  background:#fff;
+  color:#061b33;
+  padding:16px;
+  border-radius:16px;
+  font-weight:bold;
+  margin-top:18px;
+}
+
+.formula{
+  background:#f6c343;
+  color:#061b33;
+  padding:18px;
+  border-radius:16px;
+  font-size:20px;
+  font-weight:bold;
+  text-align:center;
+  margin-top:18px;
+  line-height:1.4;
+}
+
+.nav{
+  display:flex;
+  gap:10px;
+  padding:15px;
+  background:#031326;
+}
+
+button{
+  flex:1;
+  border:none;
+  padding:14px 8px;
+  border-radius:14px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.prev{
+  background:#d9e6f2;
+  color:#061b33;
+}
+
+.next{
+  background:#f6c343;
+  color:#061b33;
+}
+
+.restart{
+  background:#ff5757;
+  color:white;
+}
+
+.contador{
+  text-align:center;
+  padding:10px;
+  background:#08213d;
+  font-weight:bold;
+  color:#f6c343;
+}
+</style>
+</head>
+
+<body>
+
+<div id="bloqueio" class="bloqueio">
+  <div class="card-bloqueio">
+    <h1>CURSO DE CONTABILIDADE</h1>
+    <h2>PROFESSOR MOREIRA</h2>
+    <h3>DRE</h3>
+
+    <div class="frase">
+      <strong>📚 LEIA!</strong>
+      <p>O conhecimento é construído um passo de cada vez.</p>
+    </div>
+
+    <div class="frase">
+      <strong>✍️ PRATIQUE E CONTINUE...</strong>
+      <p>Quanto mais questões você resolve, maior será sua chance de aprovação.</p>
+    </div>
+
+    <div class="citacao">
+      “A persistência é o caminho do êxito.”
+    </div>
+
+    <input type="text" id="nomeAluno" placeholder="Digite seu nome">
+    <input type="tel" id="whatsappAluno" placeholder="Digite seu WhatsApp">
+
+    <button onclick="liberarAula()">ENTRAR NA AULA</button>
+
+    <div class="meta">
+      ✅ Meta de hoje:<br>
+      Ler todas as telas, estudar DRE e chegar pronto para as questões.
+    </div>
+  </div>
+</div>
+
+<div class="app">
+<header>
+  <h1>CURSO DE CONTABILIDADE</h1>
+  <p>Professor Moreira | DRE</p>
+</header>
+
+<div class="contador" id="contador"></div>
+
+<section class="tela ativa">
+  <span class="badge">Tela 1</span>
+  <h2>Introdução à DRE</h2>
+  <p>A Demonstração do Resultado do Exercício, conhecida como DRE, é um relatório contábil que apresenta o desempenho financeiro da empresa em determinado período.</p>
+  <p>Ela mostra receitas, custos, despesas e o resultado final.</p>
+  <div class="destaque">A DRE responde: a empresa teve lucro ou prejuízo?</div>
+</section>
+
+<section class="tela">
+  <span class="badge">Tela 2</span>
+  <h2>Importância da DRE</h2>
+  <p>A DRE é fundamental para analisar a rentabilidade da empresa.</p>
+  <p>Ela ajuda gestores, investidores e analistas a entenderem se a empresa está gerando bons resultados.</p>
+  <div class="destaque">É uma ferramenta essencial para tomada de decisões.</div>
+</section>
+
+<section class="tela">
+  <span class="badge">Tela 3</span>
+  <h2>Estrutura Básica da DRE</h2>
+  <p>A DRE segue uma sequência lógica: primeiro entram as receitas, depois são retirados custos, despesas e tributos.</p>
+  <div class="formula">
+    Receitas − Custos − Despesas − Tributos = Resultado Líquido
+  </div>
+</section>
+
+<section class="tela">
+  <span class="badge">Tela 4</span>
+  <h2>Receita Bruta</h2>
+  <p>A Receita Bruta representa o total das vendas de bens, mercadorias ou serviços antes de qualquer dedução.</p>
+  <p>É o valor total faturado pela empresa.</p>
+  <div class="destaque">Na estrutura tradicional, é o ponto inicial da DRE.</div>
+</section>
+
+<section class="tela">
+  <span class="badge">Tela 5</span>
+  <h2>Deduções da Receita Bruta</h2>
+  <p>São valores que reduzem a Receita Bruta.</p>
+  <p>Incluem impostos sobre vendas, devoluções, abatimentos e descontos incondicionais.</p>
+  <div class="formula">
+    Receita Bruta − Deduções = Receita Líquida
+  </div>
+</section>
+
+<section class="tela">
+  <span class="badge">Tela 6</span>
+  <h2>Receita Líquida</h2>
+  <p>A Receita Líquida é o valor que sobra depois das deduções da Receita Bruta.</p>
+  <p>Ela representa uma medida mais realista das vendas da empresa.</p>
+  <div class="destaque">É sobre ela que será comparado o custo das vendas.</div>
+</section>
+
+<section class="tela">
+  <span class="badge">Tela 7</span>
+  <h2>CMV, CPV ou CSP</h2>
+  <p>O custo das vendas representa o gasto diretamente ligado à mercadoria vendida, ao produto vendido ou ao serviço prestado.</p>
+  <p>Na DRE, ele é subtraído da Receita Líquida.</p>
+  <div class="destaque">CMV: mercadorias | CPV: produtos | CSP: serviços</div>
+</section>
+
+<section class="tela">
+  <span class="badge">Tela 8</span>
+  <h2>Lucro Bruto</h2>
+  <p>O Lucro Bruto mostra quanto a empresa ganhou antes das despesas operacionais, financeiras e tributos.</p>
+  <div class="formula">
+    Receita Líquida − CMV/CPV/CSP = Lucro Bruto
+  </div>
+</section>
